@@ -96,15 +96,138 @@ print(maxnum)
 
 ---
 
+# Q-2
 
+**Q-2**
 
+A shop owner has three branches in different areas of the city. To understand how each branch is performing, he recorded the number of customers who entered each one over five working days. Use the table below to help him compare the branches.
 
+| Day | Sun | Mon | Tue | Wed | Thu |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| Branch A | 48 | 50 | 52 | 49 | 51 |
+| Branch B | 20 | 30 | 40 | 70 | 90 |
+| Branch C | 35 | 45 | 50 | 55 | 65 |
 
+1. What is the mean number of customers at each branch?
 
+* **Branch A:** (48 + 50 + 52 + 49 + 51) / 5 = 250 / 5 = 50
+* **Branch B:** (20 + 30 + 40 + 70 + 90) / 5 = 250 / 5 = 50
+* **Branch C:** (35 + 45 + 50 + 55 + 65) / 5 = 250 / 5 = 50
+  
+  2. What is the median number of customers at each branch?
 
+* **Branch A:** median is `50` 
+* **Branch B:** median is `40` 
+* **Branch C:** median is `50`
+  
+4. Rank the branches from most consistent to least consistent (least spread). Explain your reasoning.
 
+3. Rank the branches from most consistent to least consistent (least spread). Explain your reasoning.
 
+* **Ranking:** `Branch A` > `Branch C` > `Branch B`
+* **Reasoning:**
+  * **Branch A (Most consistent):** عدد الزباين قريب جداً من الـ `mean` (`50`) في كل الأيام، والـ `range` هو الأصغر (`52 - 48 = 4`)
+  * **Branch C (Moderate):** التذبذب متوسط حوالين الـ `mean` (`50`)، والـ `range` متوسط (`65 - 35 = 30`)
+  * **Branch B (Least consistent):** فيه تشتت وتفاوت كبير جداً بين الأيام (من `20` لـ `90`)، والـ `range` هو الأكبر (`90 - 20 = 70`)
 
+---
+
+### 1. [A. Bear and Big Brother](https://codeforces.com/problemset/problem/791/A)
+
+```cpp
+#include <iostream>
+
+using namespace std;
+
+int main() {
+    int a, b, years = 0;
+    cin >> a >> b;
+
+    while (a <= b) {
+        a *= 3;
+        b *= 2;
+        years++;
+    }
+
+    cout << years << endl;
+}
+```
+
+---
+
+### [217. Contains Duplicate](https://leetcode.com/problems/contains-duplicate/description/)
+
+```cpp
+#include <iostream>
+#include <vector>
+#include <algorithm>
+
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> nums(n);
+    for (int i = 0; i < n; i++) {
+        cin >> nums[i];
+    }
+
+    sort(nums.begin(), nums.end());
+
+    bool isRepeated = false;
+    for (int i = 0; i + 1 < n; i++) {
+        if (nums[i] == nums[i + 1]) {
+            isRepeated = true;
+            break;
+        }
+    }
+
+    cout << (isRepeated ? "true" : "false") << endl;
+}
+```
+
+---
+
+# Bouns:
+### [A. Plus One on the Subset](https://codeforces.com/problemset/problem/1624/A)
+
+```cpp
+#include <iostream>
+#include <vector>
+#include <algorithm>
+
+using namespace std;
+
+int main() {
+    int t;
+    cin >> t;
+
+    while (t--) {
+        int n;
+        cin >> n;
+
+        vector<int> a(n);
+        for (int i = 0; i < n; i++) {
+            cin >> a[i];
+        }
+
+        int min = *min_element(a.begin(), a.end());
+        int max = *max_element(a.begin(), a.end());
+
+        cout << max - min << endl;
+    }
+
+}
+```
+---
+
+2. What is the difference between Regression and Classification.
+
+الاتنين من أنواع الـ supervised learning في الـ machine learning لكن الفرق بينهم في نوع النتيجة اللي الموديل بيحاول يتوقعها:
+
+* **الـ Regression:** بنستخدمه لما نكون عايزين نتوقع الـ continuous numerical value، زي مثلاً إننا عايزين نتوقع مرتب شخص.
+* **الـ Classification:** بنستخدمه لما نكون عايزين نتوقع فئة أو تصنيف معين، زي مثلاً إننا عايزين نحدد الرسالة دي spam ولا not spam.
 
 
 
